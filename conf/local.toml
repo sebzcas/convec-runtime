@@ -1,0 +1,78 @@
+[app]
+environment = "local"
+debug = true
+timezone = "Asia/Shanghai"
+use_tz = true
+
+[runtime]
+max_concurrency=10
+read_count=10
+lease_duration = 60
+lease_renew_interval = 15
+interruption_check_interval = 2
+heartbeat_interval = 15
+recovery_interval = 5
+recovery_count = 10
+interruption_grace_period = 10
+
+[database]
+user = "postgres"
+password = "admin"
+host = "127.0.0.1"
+port = 5432
+
+pool_size = 10
+max_overflow = 5
+pool_timeout = 30
+pool_recycle = 1800
+pool_pre_ping = true
+connect_timeout = 5
+
+
+[redis]
+host = "127.0.0.1"
+port = 6379
+password = ""
+db = 0
+
+socket_timeout = 5
+socket_connect_timeout = 5
+health_check_interval = 30
+max_connections = 20
+decode_responses = false
+
+prefix = "convec:tasks"
+consumer_group = "convec-runtime"
+block_ms = 3000
+claim_idle_ms = 30000
+pel_min_idle_ms = 60000
+
+[logging]
+level = "INFO"
+to_file = true
+max_bytes = 10485760
+backup_count = 5
+
+
+[cloud.security]
+key = "1n81vMUEm0WZ_2vfTwAeYF76gM3JVrvY0161GFtZcoQ="
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
